@@ -1,113 +1,58 @@
-# AgriSense — Platform Monitoring Sensor Pertanian Kabupaten Bandung
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Aplikasi web fullstack berbasis **Laravel 12** dengan arsitektur **HMVC (Hierarchical Model-View-Controller)** untuk mendukung pertanian presisi di Dinas Pertanian Kabupaten Bandung. Aplikasi ini memungkinkan **Admin** mengelola data sensor pertanian dan **Petani** melaporkan kondisi sensor beserta unggahan bukti foto/dokumen secara asinkron menggunakan **jQuery AJAX**.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-## Fitur Utama
+## About Laravel
 
-* **Arsitektur HMVC (`nwidart/laravel-modules`)**: Fitur dipisahkan menjadi modul independen `Modules/Sensor` dan `Modules/Laporan`.
-* **Autentikasi & Role-Based Access Control (RBAC)**:
-  * Registrasi mandiri otomatis mendapatkan role `petani`.
-  * Middleware `role` (`RoleMiddleware`) membatasi akses route admin dan mengembalikan halaman **403 Forbidden** jika diakses oleh petani.
-* **Modul Sensor (`Modules/Sensor`)**:
-  * CRUD data sensor pertanian (`nama_sensor`, `jenis_sensor`, `lokasi_lahan`, `deskripsi`, `ambang_batas`).
-  * Pencarian data dan paginasi 10 data per halaman (khusus Admin untuk tambah, edit, dan hapus; Petani hanya melihat daftar sensor).
-* **Modul Laporan (`Modules/Laporan`)**:
-  * CRUD laporan kondisi sensor tanpa memuat ulang halaman menggunakan **jQuery `$.ajax()`** dan **`FormData`**.
-  * Unggah file bukti (`jpg`, `jpeg`, `png`, `pdf`, maks. 2 MB) ke `storage/app/public/bukti-laporan` dengan tautan **Lihat Bukti**.
-  * Validasi berbasis Form Request dengan tampilan pesan error langsung di bawah input terkait.
-* **UI & Pengalaman Pengguna**:
-  * Dibangun dengan **Bootstrap 5.3**, **Bootstrap Icons**, dan **jQuery 3.7**.
-  * Dilengkapi tombol **Mode Terang / Gelap** (`localStorage`) dan **Loading Overlay** saat proses pengiriman data.
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-## Teknologi yang Digunakan
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-* **Backend**: PHP 8.2+, Laravel 12, `nwidart/laravel-modules`, `wikimedia/composer-merge-plugin`
-* **Frontend**: Laravel Blade, Bootstrap 5.3, Bootstrap Icons, jQuery 3.7 (AJAX & FormData)
-* **Database**: MySQL / MariaDB (`agrisense`)
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Struktur Modul
+## Learning Laravel
 
-```text
-agrisense/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/Auth/AuthController.php
-│   │   ├── Controllers/DashboardController.php
-│   │   ├── Controllers/ProfileController.php
-│   │   └── Middleware/RoleMiddleware.php
-│   └── Models/User.php
-├── Modules/
-│   ├── Sensor/
-│   │   ├── app/Http/Controllers/SensorController.php
-│   │   ├── app/Http/Requests/
-│   │   ├── app/Models/Sensor.php
-│   │   ├── database/migrations/
-│   │   ├── database/seeders/SensorDatabaseSeeder.php
-│   │   ├── resources/views/
-│   │   └── routes/web.php
-│   └── Laporan/
-│       ├── app/Http/Controllers/LaporanController.php
-│       ├── app/Http/Requests/
-│       ├── app/Models/Laporan.php
-│       ├── database/migrations/
-│       ├── resources/views/
-│       └── routes/web.php
-└── resources/views/
-    ├── layouts/main.blade.php
-    ├── partials/navbar.blade.php
-    ├── auth/
-    ├── errors/403.blade.php
-    └── dashboard.blade.php
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+
+## Agentic Development
+
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+
+```bash
+composer require laravel/boost --dev
+
+php artisan boost:install
 ```
 
-## Cara Instalasi & Menjalankan di Lokal
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-1. **Clone repositori**
-   ```bash
-   git clone [https://github.com/Kendramaaa/](https://github.com/Kendramaaa/)[nama-repo-agrisense].git
-   cd agrisense
-   ```
+## Contributing
 
-2. **Install dependensi Composer**
-   ```bash
-   composer install
-   composer dump-autoload
-   ```
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-3. **Konfigurasi Environment**
-   Salin file `.env.example` menjadi `.env`, buat database MySQL bernama `agrisense`, lalu sesuaikan konfigurasi database di `.env`:
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=agrisense
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
+## Code of Conduct
 
-4. **Generate Key, Migrasi, Seeder, dan Storage Link**
-   ```bash
-   php artisan key:generate
-   php artisan migrate:fresh --seed
-   php artisan storage:link
-   ```
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-5. **Jalankan Server Lokal**
-   ```bash
-   php artisan serve
-   ```
-   Buka browser dan akses `http://127.0.0.1:8000`.
+## Security Vulnerabilities
 
-## Akun Uji (Hasil Seeder)
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Admin** | `admin@agrisense.id` | `password` |
-| **Petani** | `petani@agrisense.id` | `password` |
+## License
 
-## Pengembang
-
-* **Nama**: Muhammad Bagas Ramadhan
-* **NIM**: 707012500037
-* **Kelas**: 49-03 — D4 Sistem Informasi Kota Cerdas, Universitas Telkom
-* **GitHub**: [@Kendramaaa](https://github.com/Kendramaaa)
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
