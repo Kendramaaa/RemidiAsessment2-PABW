@@ -107,7 +107,7 @@ agrisense/
 
 ## Pengembang
 
-* **Nama**: Andika Rahma Raihan
-* **NIM**: [NIM Anda]
+* **Nama**: Muhammad Bagas Ramadhan
+* **NIM**: 707012500037
 * **Kelas**: 49-03 — D4 Sistem Informasi Kota Cerdas, Universitas Telkom
 * **GitHub**: [@Kendramaaa](https://github.com/Kendramaaa)
