@@ -1,0 +1,22 @@
+{
+    "name": "agrisense/laporan",
+    "description": "Modul Laporan AgriSense",
+    "authors": [
+        {
+            "name": "AgriSense Bandung"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Laporan\\": "app/",
+            "Modules\\Laporan\\Database\\Factories\\": "database/factories/",
+            "Modules\\Laporan\\Database\\Seeders\\": "database/seeders/"
+        }
+    }
+}

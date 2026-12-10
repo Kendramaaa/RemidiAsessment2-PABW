@@ -1,0 +1,22 @@
+{
+    "name": "agrisense/sensor",
+    "description": "Modul Sensor AgriSense",
+    "authors": [
+        {
+            "name": "AgriSense Bandung"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Sensor\\": "app/",
+            "Modules\\Sensor\\Database\\Factories\\": "database/factories/",
+            "Modules\\Sensor\\Database\\Seeders\\": "database/seeders/"
+        }
+    }
+}
